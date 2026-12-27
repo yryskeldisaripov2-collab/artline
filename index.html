@@ -136,6 +136,14 @@
                 </select>
                 <button class="primary-button" type="button" onclick="calculatePrice()">Бааны эсептөө</button>
                 <p id="price-result" class="price-result" aria-live="polite"></p>
+                <label for="delivery-city">Жеткирүү шаары</label>
+                <input id="delivery-city" type="text" autocomplete="address-level2" placeholder="Бишкек">
+                <label for="delivery-address">Жеткирүү дареги</label>
+                <input id="delivery-address" type="text" autocomplete="street-address" placeholder="Көчө, үй, квартира">
+                <label for="delivery-phone">Телефон номери</label>
+                <input id="delivery-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996 ___ ___ ___">
+                <button class="outline-button" type="button" onclick="saveDeliveryInfo()">Жеткирүү маалыматтарын сактоо</button>
+                <p id="delivery-status" class="price-result" aria-live="polite"></p>
             </div>
         </section>
 

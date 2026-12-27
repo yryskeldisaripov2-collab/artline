@@ -63,6 +63,40 @@ function calculatePrice() {
     result.textContent = 'Сунушталган баа: ' + price.toLocaleString('ky-KG') + ' сом';
 }
 
+function saveDeliveryInfo() {
+    const city = document.getElementById('delivery-city').value.trim();
+    const address = document.getElementById('delivery-address').value.trim();
+    const phone = document.getElementById('delivery-phone').value.trim();
+    const status = document.getElementById('delivery-status');
+
+    if (!city || !address || !phone) {
+        status.style.color = '#b44c31';
+        status.textContent = 'Жеткирүү маалыматын толук толтуруңуз.';
+        return;
+    }
+
+    localStorage.setItem('artlineDelivery', JSON.stringify({
+        city: city,
+        address: address,
+        phone: phone
+    }));
+    document.getElementById('order-address').value = city + ', ' + address;
+    status.style.color = '#39775f';
+    status.textContent = 'Жеткирүү маалыматы сакталды.';
+}
+
+function loadDeliveryInfo() {
+    try {
+        const delivery = JSON.parse(localStorage.getItem('artlineDelivery'));
+        if (!delivery) return;
+        document.getElementById('delivery-city').value = delivery.city || '';
+        document.getElementById('delivery-address').value = delivery.address || '';
+        document.getElementById('delivery-phone').value = delivery.phone || '';
+    } catch (error) {
+        return;
+    }
+}
+
 let selectedArtwork = '';
 let selectedPrice = 0;
 
@@ -510,3 +544,4 @@ document.getElementById('sell-art-form').addEventListener('submit', function (ev
 
 renderAccount();
 renderSellerArts();
+loadDeliveryInfo();
