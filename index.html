@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtLine — Автордук эмгектер</title>
+    <link rel="stylesheet" href="index.css?v=8">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#top">Art<span>Line</span></a>
+        <nav class="nav" aria-label="Негизги навигация">
+            <a href="#contact">Контакты</a>
+            <button id="seller-nav-button" class="outline-nav-button seller-nav-button" type="button" onclick="openSellerDashboard()" hidden>Кабинет владельца</button>
+            <button id="login-nav-button" class="outline-nav-button account-nav-button" type="button" onclick="openModal('login-modal')" hidden>Кабинет</button>
+        </nav>
+        <button class="menu-button" type="button" aria-label="Меню" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="kicker">Автордук сүрөттөр</p>
+                <h1>Мейкиндиңизге жан кошуңуз</h1>
+                <p class="hero-text">Табиятты, сезимди жана кыргыз өңүн чагылдырган уникалдуу эмгектер.</p>
+                <a class="primary-button" href="#gallery">Коллекцияны көрүү</a>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="section-heading">
+                <p class="kicker">Жаңы эмгектер</p>
+                <h2>Сатууга коюлган сүрөттөр</h2>
+            </div>
+
+            <div class="gallery" id="art-gallery">
+                <article class="art-card">
+                    <button class="art-image art-one" type="button" aria-label="Ала-Тоо таңы эмгегин ачуу"
+                        data-view-title="Ала-Тоо таңы"
+                        data-view-author="Айгүл Мамытова"
+                        data-view-year="2025"
+                        data-view-price="12500"
+                        data-view-description="Акрил техникасында кыргыз табиятынын эртең мененки жарыгын чагылдырган эмгек.">
+                        <svg viewBox="0 0 600 440">
+                            <rect width="600" height="440" fill="#eee8da"/>
+                            <circle cx="472" cy="92" r="43" fill="#dea75e"/>
+                            <path d="M20 330 C110 190 190 170 275 320 C350 175 430 155 580 330 Z" fill="#7d9a79"/>
+                            <path d="M95 330 C160 260 210 250 275 320 C340 250 390 235 465 330" fill="#bbc5a5"/>
+                            <path d="M22 364 C150 335 240 375 340 350 C420 330 510 365 590 345" fill="none" stroke="#405846" stroke-width="10"/>
+                        </svg>
+                        <span class="status">Жаңы</span>
+                    </button>
+                    <div class="art-info">
+                        <div>
+                            <h3>Ала-Тоо таңы</h3>
+                            <p>Акрил, 60 × 80 см</p>
+                        </div>
+                        <strong>12 500 сом</strong>
+                        <button type="button" data-buy-title="Ала-Тоо таңы" data-buy-price="12500">Сатып алуу</button>
+                        <button class="negotiate-button" type="button" data-negotiate-title="Ала-Тоо таңы" data-negotiate-price="12500">Соодалашуу</button>
+                    </div>
+                </article>
+
+                <article class="art-card">
+                    <button class="art-image art-two" type="button" aria-label="Ысык-Көл тынычтыгы эмгегин ачуу"
+                        data-view-title="Ысык-Көл тынычтыгы"
+                        data-view-author="Айгүл Мамытова"
+                        data-view-year="2024"
+                        data-view-price="9800"
+                        data-view-description="Акварель техникасында Ысык-Көлдүн тыныч жана жарык көңүл кыймылын чагылдырган эмгек.">
+                        <svg viewBox="0 0 600 440">
+                            <rect width="600" height="440" fill="#dde8e7"/>
+                            <circle cx="125" cy="105" r="52" fill="#efcf8d"/>
+                            <path d="M0 220 C120 145 220 250 330 180 C430 120 520 190 600 145 L600 440 L0 440 Z" fill="#789fa2"/>
+                            <path d="M0 278 C130 215 230 300 350 235 C440 188 520 250 600 210" fill="none" stroke="#f7f4eb" stroke-width="14"/>
+                            <path d="M0 342 C135 300 250 365 370 315 C465 275 530 330 600 290" fill="none" stroke="#f7f4eb" stroke-width="9"/>
+                        </svg>
+                        <span class="status">Бирден-бир</span>
+                    </button>
+                    <div class="art-info">
+                        <div>
+                            <h3>Ысык-Көл тынычтыгы</h3>
+                            <p>Акварель, 50 × 70 см</p>
+                        </div>
+                        <strong>9 800 сом</strong>
+                        <button type="button" data-buy-title="Ысык-Көл тынычтыгы" data-buy-price="9800">Сатып алуу</button>
+                        <button class="negotiate-button" type="button" data-negotiate-title="Ысык-Көл тынычтыгы" data-negotiate-price="9800">Соодалашуу</button>
+                    </div>
+                </article>
+
+                <article class="art-card">
+                    <button class="art-image art-three" type="button" aria-label="Күндүзгү шаар эмгегин ачуу"
+                        data-view-title="Күндүзгү шаар"
+                        data-view-author="Айгүл Мамытова"
+                        data-view-year="2026"
+                        data-view-price="18900"
+                        data-view-description="Майлуу боёк техникасында шаардын күндүзгү энергиясын жана архитектуралык өңүн чагылдырган эмгек.">
+                        <svg viewBox="0 0 600 440">
+                            <rect width="600" height="440" fill="#ecdcc6"/>
+                            <rect x="62" y="170" width="110" height="190" fill="#b56f52"/>
+                            <rect x="190" y="125" width="150" height="235" fill="#d6a76d"/>
+                            <rect x="365" y="205" width="170" height="155" fill="#8e9a79"/>
+                            <circle cx="485" cy="95" r="38" fill="#d9aa5b"/>
+                            <path d="M0 360 C150 330 350 380 600 350" fill="none" stroke="#5d4c40" stroke-width="12"/>
+                        </svg>
+                        <span class="status">Теңсиз эмгек</span>
+                    </button>
+                    <div class="art-info">
+                        <div>
+                            <h3>Күндүзгү шаар</h3>
+                            <p>Майлуу боёк, 70 × 90 см</p>
+                        </div>
+                        <strong>18 900 сом</strong>
+                        <button type="button" data-buy-title="Күндүзгү шаар" data-buy-price="18900">Сатып алуу</button>
+                        <button class="negotiate-button" type="button" data-negotiate-title="Күндүзгү шаар" data-negotiate-price="18900">Соодалашуу</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="price" class="section price-section">
+            <div class="section-heading">
+                <p class="kicker">Жеке заказ</p>
+                <h2>Өлчөмүңүзгө жана стилиңизге ылайык эмгек</h2>
+            </div>
+            <div class="price-box">
+                <label for="width">Туурасы (см)</label>
+                <input id="width" type="number" min="1" placeholder="50">
+                <label for="height">Бийиктиги (см)</label>
+                <input id="height" type="number" min="1" placeholder="70">
+                <label for="material">Материал</label>
+                <select id="material">
+                    <option value="1">Акварель</option>
+                    <option value="1.5">Акрил</option>
+                    <option value="2">Майлуу боёк</option>
+                </select>
+                <button class="primary-button" type="button" onclick="calculatePrice()">Бааны эсептөө</button>
+                <p id="price-result" class="price-result" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="account" class="account-section" hidden>
+            <div class="account-head">
+                <div>
+                    <p class="kicker">Жеке кабинет</p>
+                    <h2 id="account-title">Кош келиңиз</h2>
+                </div>
+                <button class="outline-button" type="button" onclick="logoutAccount()">Чыгуу</button>
+            </div>
+            <div id="buyer-panel" class="dashboard">
+                <article><span>Сатып алуулар</span><strong>2</strong></article>
+                <article><span>Сүйүктүү эмгектер</span><strong>4</strong></article>
+                <article><span>Жеткирилүүдө</span><strong>1</strong></article>
+            </div>
+            <div id="employee-panel" class="dashboard" hidden>
+                <article><span>Аткарылган жумуштар</span><strong>8</strong></article>
+                <article><span>Жаңы суроолор</span><strong>3</strong></article>
+                <article><span>Жумушка коюлган эмгектер</span><strong>5</strong></article>
+            </div>
+        </section>
+
+        <section id="seller-dashboard" class="seller-dashboard" hidden>
+            <div class="seller-dashboard-head">
+                <div>
+                    <p class="kicker">Сатыучу кабинети</p>
+                    <h2>Менин эмгектерим</h2>
+                </div>
+            </div>
+            <div class="employee-art-form">
+                <div>
+                    <p class="kicker">Жаңы эмгек</p>
+                    <h3>Сүрөтүңүздү сатууга коюңуз</h3>
+                    <p>Сүрөттүн атын, баасын, авторун жана сүрөттү жүктөңүз.</p>
+                </div>
+                <form id="sell-art-form">
+                    <label for="sell-art-title">Сүрөттүн аталышы</label>
+                    <input id="sell-art-title" type="text" placeholder="Мисалы: Жайкы өрөөн">
+                    <label for="sell-art-author">Автордун аты-жөнү</label>
+                    <input id="sell-art-author" type="text" placeholder="Аты-жөнүңүз">
+                    <label for="sell-art-price">Баасы (сом)</label>
+                    <input id="sell-art-price" type="number" min="1" placeholder="12500">
+                    <label for="sell-art-image">Сүрөт файл</label>
+                    <input id="sell-art-image" type="file" accept="image/*">
+                    <img id="sell-art-preview" class="sell-art-preview" alt="Жүктөлгөн сүрөттун алдын ала көрүнүшү" hidden>
+                    <button class="primary-button" type="submit">Галереяга кошуу</button>
+                    <p id="sell-art-status" class="sell-art-status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div id="seller-art-list" class="seller-art-list"></div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <a class="brand footer-brand" href="#top">Art<span>Line</span></a>
+        <p>Автордук сүрөттөр жана жекече заказдар.</p>
+        <a href="mailto:hello@artline.kg">hello@artline.kg</a>
+    </footer>
+
+    <div id="registration-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="registration-title">
+        <div class="modal-card">
+            <button class="close" type="button" onclick="closeModal('registration-modal')" aria-label="Жабуу">×</button>
+            <p class="kicker">Жаңы аккаунт</p>
+            <h2 id="registration-title">Регистрация</h2>
+            <label for="reg-name">Аты-жөнүңүз</label>
+            <input id="reg-name" type="text" placeholder="Аты-жөнүңүз">
+            <label for="reg-contact">Email же телефон</label>
+            <input id="reg-contact" type="text" placeholder="Email же телефон">
+            <label for="reg-password">Пароль</label>
+            <input id="reg-password" type="password" placeholder="Пароль">
+            <label for="reg-role">Ролуңуз</label>
+            <select id="reg-role">
+                <option value="buyer">Кардар</option>
+                <option value="employee">Кызматкер</option>
+            </select>
+            <button class="primary-button" type="button" onclick="registerAccount()">Катталуу</button>
+            <button class="google-button" type="button" onclick="continueWithGmail()">
+                <span class="google-g">G</span>
+                Gmail дареги менен улантуу
+            </button>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="modal-card">
+            <button class="close" type="button" onclick="closeModal('cart-modal')" aria-label="Жабуу">×</button>
+            <p class="kicker">Сатып алуулар</p>
+            <h2 id="cart-title">Корзина (0)</h2>
+            <p>Корзинаңыз азыр бош.</p>
+            <a class="primary-button" href="#gallery" onclick="closeModal('cart-modal')">Галереяга өтүү</a>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <div class="modal-card">
+            <button class="close" type="button" onclick="closeModal('login-modal')" aria-label="Жабуу">×</button>
+            <p class="kicker">Жеке кабинет</p>
+            <h2 id="login-title">Кирүү</h2>
+            <label for="login-contact">Email же телефон</label>
+            <input id="login-contact" type="text" placeholder="Email же телефон">
+            <label for="login-password">Пароль</label>
+            <input id="login-password" type="password" placeholder="Пароль">
+            <button class="primary-button" type="button" onclick="loginAccount()">Кабинетке кирүү</button>
+            <button class="account-link-button" type="button" onclick="startSellerRegistration()">Сатуучу катары катталуу</button>
+            <button class="google-button" type="button" onclick="continueWithGmail()">
+                <span class="google-g">G</span>
+                Gmail дареги менен улантуу
+            </button>
+        </div>
+    </div>
+
+    <div id="art-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
+        <div class="modal-card art-modal-card">
+            <button class="close" type="button" onclick="closeModal('art-modal')" aria-label="Жабуу">×</button>
+            <p class="kicker">Автордук эмгек</p>
+            <h2 id="art-modal-title"></h2>
+            <div id="art-modal-preview" class="art-modal-preview"></div>
+            <p id="art-modal-description"></p>
+            <div class="art-details">
+                <div><span>Автор</span><strong id="art-modal-author"></strong></div>
+                <div><span>Жылы</span><strong id="art-modal-year"></strong></div>
+                <div><span>Баасы</span><strong id="art-modal-price"></strong></div>
+            </div>
+            <button id="art-modal-buy" class="primary-button" type="button">Сатып алуу</button>
+            <button id="art-modal-negotiate" class="outline-button art-modal-negotiate" type="button">Соодалашуу</button>
+        </div>
+    </div>
+
+    <div id="order-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+        <div class="modal-card">
+            <button class="close" type="button" onclick="closeModal('order-modal')" aria-label="Жабуу">×</button>
+            <p class="kicker">Буйрутма</p>
+            <h2 id="order-title">Сүрөттү сатып алуу</h2>
+            <p id="order-description"></p>
+            <label for="order-name">Аты-жөнүңүз</label>
+            <input id="order-name" type="text" placeholder="Аты-жөнүңүз">
+            <label for="order-address">Жеткирүү дареги</label>
+            <input id="order-address" type="text" placeholder="Шаар жана дарек">
+            <div class="payment-fields">
+                <p class="kicker">Банк карточкасы</p>
+                <label for="card-name">Карточкадагы аты-жөнү</label>
+                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Аты-жөнүңүз">
+                <label for="card-number">Карточка номери</label>
+                <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number"
+                    maxlength="19" placeholder="0000 0000 0000 0000">
+                <div class="card-grid">
+                    <div>
+                        <label for="card-expiry">Мөөнөтү</label>
+                        <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
+                            maxlength="5" placeholder="MM/YY">
+                    </div>
+                    <div>
+                        <label for="card-cvc">CVC</label>
+                        <input id="card-cvc" type="password" inputmode="numeric" autocomplete="cc-csc"
+                            maxlength="4" placeholder="CVC">
+                    </div>
+                </div>
+            </div>
+            <button class="primary-button" type="button" onclick="confirmOrder()">Төлөө жана буйрутма берүү</button>
+            <p id="order-status" class="order-status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <script src="script.js?v=9"></script>
+</body>
+</html>
