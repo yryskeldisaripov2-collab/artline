@@ -730,6 +730,13 @@ footer a {
     text-decoration: underline;
 }
 
+.account-security-note {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
 .google-g {
     color: #4285f4;
     font-size: 1.12rem;

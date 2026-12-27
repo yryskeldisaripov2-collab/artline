@@ -249,6 +249,20 @@ function saveAccount(account) {
     localStorage.setItem('artlineAccount', JSON.stringify(account));
 }
 
+async function hashPassword(password) {
+    const bytes = new TextEncoder().encode(password);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest))
+        .map(function (byte) {
+            return byte.toString(16).padStart(2, '0');
+        })
+        .join('');
+}
+
+function isGmailAddress(value) {
+    return /^[a-z0-9._%+-]+@gmail\.com$/i.test(value.trim());
+}
+
 function renderAccount() {
     const account = readAccount();
     const accountSection = document.getElementById('account');
@@ -306,7 +320,7 @@ function renderAccount() {
     employeePanel.hidden = isBuyer;
 }
 
-function registerAccount() {
+async function registerAccount() {
     const name = document.getElementById('reg-name').value.trim();
     const contact = document.getElementById('reg-contact').value.trim();
     const password = document.getElementById('reg-password').value;
@@ -317,6 +331,16 @@ function registerAccount() {
         return;
     }
 
+    if (!isGmailAddress(contact)) {
+        alert('Gmail дарегин туура киргизиңиз (мисалы: name@gmail.com).');
+        return;
+    }
+
+    if (password.length < 6) {
+        alert('Пароль кеминде 6 символдон турушу керек.');
+        return;
+    }
+
     if (role === 'employee' && !isAuthorizedSellerEmail(contact)) {
         alert('Сатуучу кабинетине yryskeldisaripov2@gmail.com гана каттала алат.');
         return;
@@ -324,8 +348,8 @@ function registerAccount() {
 
     const account = {
         name: name,
-        contact: contact,
-        password: password,
+        contact: contact.trim().toLowerCase(),
+        passwordHash: await hashPassword(password),
         role: role,
         mode: role
     };
@@ -340,43 +364,51 @@ function registerAccount() {
     }
 }
 
-function continueWithGmail(email) {
-    const gmail = (email || window.prompt('Gmail дарегиңизди киргизиңиз:', ''))
-        .trim()
-        .toLowerCase();
+function openForgotPassword() {
+    const loginContact = document.getElementById('login-contact').value.trim();
+    closeModal('login-modal');
+    document.getElementById('reset-contact').value = loginContact;
+    openModal('forgot-password-modal');
+}
 
-    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(gmail)) {
-        alert('Gmail дарегин туура киргизиңиз (мисалы: name@gmail.com).');
+async function resetPassword() {
+    const contact = document.getElementById('reset-contact').value.trim();
+    const password = document.getElementById('reset-password').value;
+    const confirmation = document.getElementById('reset-password-confirm').value;
+    const account = readAccount();
+
+    if (!isGmailAddress(contact)) {
+        alert('Gmail дарегин туура киргизиңиз.');
         return;
     }
 
-    const name = gmail
-        .split('@')[0]
-        .replace(/[._]+/g, ' ')
-        .replace(/\b\w/g, function (letter) {
-            return letter.toUpperCase();
-        });
-
-    saveAccount({
-        name,
-        contact: gmail,
-        password: '',
-        role: isAuthorizedSellerEmail(gmail) ? 'employee' : 'buyer',
-        mode: isAuthorizedSellerEmail(gmail) ? 'employee' : 'buyer',
-        auth: 'gmail'
-    });
-
-    closeModal('registration-modal');
-    closeModal('login-modal');
-    renderAccount();
-    if (isAuthorizedSellerEmail(gmail)) {
-        openSellerDashboard();
-    } else {
-        document.getElementById('account').scrollIntoView({ behavior: 'smooth' });
+    if (!account || contact.toLowerCase() !== String(account.contact).trim().toLowerCase()) {
+        alert('Бул Gmail дареги менен аккаунт табылган жок.');
+        return;
     }
+
+    if (password.length < 6) {
+        alert('Жаңы пароль кеминде 6 символдон турушу керек.');
+        return;
+    }
+
+    if (password !== confirmation) {
+        alert('Парольдор дал келбейт.');
+        return;
+    }
+
+    account.password = undefined;
+    account.passwordHash = await hashPassword(password);
+    saveAccount(account);
+
+    document.getElementById('reset-password').value = '';
+    document.getElementById('reset-password-confirm').value = '';
+    closeModal('forgot-password-modal');
+    alert('Пароль ийгиликтүү жаңырды.');
+    openModal('login-modal');
 }
 
-function loginAccount() {
+async function loginAccount() {
     const contact = document.getElementById('login-contact').value.trim();
     const password = document.getElementById('login-password').value;
     const account = readAccount();
@@ -388,10 +420,25 @@ function loginAccount() {
         return;
     }
 
+    if (!isGmailAddress(contact)) {
+        alert('Gmail дарегин туура киргизиңиз.');
+        return;
+    }
+
+    const passwordHash = await hashPassword(password);
+    const matchesLegacyPassword = account.password === password;
+
     if (contact.trim().toLowerCase() !== String(account.contact).trim().toLowerCase() ||
-        password !== account.password) {
+        (!account.passwordHash && !matchesLegacyPassword) ||
+        (account.passwordHash && passwordHash !== account.passwordHash)) {
         alert('Email/телефон же пароль туура эмес.');
         return;
+    }
+
+    if (account.password && !account.passwordHash) {
+        account.password = undefined;
+        account.passwordHash = passwordHash;
+        saveAccount(account);
     }
 
     closeModal('login-modal');
