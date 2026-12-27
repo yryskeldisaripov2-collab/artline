@@ -684,6 +684,22 @@ footer a {
     margin-bottom: 4px;
 }
 
+.payment-qr {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 12px auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.payment-phone {
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+}
+
 .card-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

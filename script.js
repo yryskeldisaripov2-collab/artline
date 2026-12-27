@@ -100,21 +100,6 @@ function loadDeliveryInfo() {
 let selectedArtwork = '';
 let selectedPrice = 0;
 
-const cardNumberInput = document.getElementById('card-number');
-const cardExpiryInput = document.getElementById('card-expiry');
-
-cardNumberInput.addEventListener('input', function () {
-    const digits = cardNumberInput.value.replace(/\D/g, '').slice(0, 16);
-    cardNumberInput.value = digits.replace(/(.{4})/g, '$1 ').trim();
-});
-
-cardExpiryInput.addEventListener('input', function () {
-    const digits = cardExpiryInput.value.replace(/\D/g, '').slice(0, 4);
-    cardExpiryInput.value = digits.length > 2
-        ? digits.slice(0, 2) + '/' + digits.slice(2)
-        : digits;
-});
-
 function openGeneralOrder() {
     prepareOrder('Сүрөт же жеке заказ', 0);
     document.getElementById('order-description').textContent =
@@ -164,7 +149,28 @@ function prepareOrder(title, price) {
     document.getElementById('order-description').textContent =
         'Баасы: ' + price.toLocaleString('ky-KG') + ' сом';
     document.getElementById('order-status').textContent = '';
+    document.getElementById('payment-qr-section').hidden = false;
+    document.getElementById('delivery-confirmation').hidden = true;
+    document.getElementById('order-address').value = '';
     openModal('order-modal');
+}
+
+function markPaymentSent() {
+    const name = document.getElementById('order-name').value.trim();
+    if (!name) {
+        document.getElementById('order-status').style.color = '#b44c31';
+        document.getElementById('order-status').textContent =
+            'Аты-жөнүңүздү жазыңыз.';
+        document.getElementById('order-name').focus();
+        return;
+    }
+
+    document.getElementById('order-status').style.color = '#39775f';
+    document.getElementById('order-status').textContent =
+        'Акча которулуу текшерүүдө.';
+    document.getElementById('payment-qr-section').hidden = true;
+    document.getElementById('delivery-confirmation').hidden = false;
+    document.getElementById('order-address').focus();
 }
 
 document.querySelectorAll('[data-buy-title]').forEach(function (button) {
@@ -235,11 +241,6 @@ document.querySelectorAll('[data-view-title]').forEach(function (button) {
 function confirmOrder() {
     const name = document.getElementById('order-name').value.trim();
     const address = document.getElementById('order-address').value.trim();
-    const cardName = document.getElementById('card-name').value.trim();
-    const cardNumber = document.getElementById('card-number').value.replace(/\D/g, '');
-    const cardExpiry = document.getElementById('card-expiry').value.trim();
-    const cardCvc = document.getElementById('card-cvc').value.trim();
-    const expiryParts = cardExpiry.split('/');
     const status = document.getElementById('order-status');
 
     if (!name || !address) {
@@ -248,27 +249,9 @@ function confirmOrder() {
         return;
     }
 
-    if (!cardName || cardNumber.length < 16 || !/^\d{2}\/\d{2}$/.test(cardExpiry) ||
-        !/^\d{3,4}$/.test(cardCvc)) {
-        status.textContent = '';
-        alert('Банк карточкасынын маалыматтарын толук жана туура толтуруңуз.');
-        return;
-    }
-
-    const expiryMonth = Number(expiryParts[0]);
-    if (expiryMonth < 1 || expiryMonth > 12) {
-        status.textContent = '';
-        alert('Карточканын мөөнөтүн туура киргизиңиз.');
-        return;
-    }
-
     document.getElementById('order-name').value = '';
     document.getElementById('order-address').value = '';
-    document.getElementById('card-name').value = '';
-    document.getElementById('card-number').value = '';
-    document.getElementById('card-expiry').value = '';
-    document.getElementById('card-cvc').value = '';
-    status.textContent = 'Буйрутма кабыл алынды. Төлөм маалыматы текшерүүдө.';
+    status.textContent = 'Буйрутма кабыл алынды.';
 }
 
 function readAccount() {

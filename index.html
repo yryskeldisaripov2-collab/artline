@@ -269,29 +269,20 @@
             <p id="order-description"></p>
             <label for="order-name">Аты-жөнүңүз</label>
             <input id="order-name" type="text" placeholder="Аты-жөнүңүз">
-            <label for="order-address">Жеткирүү дареги</label>
-            <input id="order-address" type="text" placeholder="Шаар жана дарек">
-            <div class="payment-fields">
-                <p class="kicker">Банк карточкасы</p>
-                <label for="card-name">Карточкадагы аты-жөнү</label>
-                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Аты-жөнүңүз">
-                <label for="card-number">Карточка номери</label>
-                <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number"
-                    maxlength="19" placeholder="0000 0000 0000 0000">
-                <div class="card-grid">
-                    <div>
-                        <label for="card-expiry">Мөөнөтү</label>
-                        <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
-                            maxlength="5" placeholder="MM/YY">
-                    </div>
-                    <div>
-                        <label for="card-cvc">CVC</label>
-                        <input id="card-cvc" type="password" inputmode="numeric" autocomplete="cc-csc"
-                            maxlength="4" placeholder="CVC">
-                    </div>
-                </div>
+            <div id="payment-qr-section" class="payment-fields">
+                <p class="kicker">Акча которуу</p>
+                <p>Төмөнкү QR кодду мобилдик банкта ачып, сатып алуу суммасына акча которуңуз.</p>
+                <img id="payment-qr" class="payment-qr"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=996557506107"
+                    alt="Банкка төлөө QR коду">
+                <strong class="payment-phone">Банк телефону: +996 557 506 107</strong>
+                <button class="outline-button" type="button" onclick="markPaymentSent()">Акча түштү деп текшерүү</button>
             </div>
-            <button class="primary-button" type="button" onclick="confirmOrder()">Төлөө жана буйрутма берүү</button>
+            <div id="delivery-confirmation" hidden>
+                <label for="order-address">Жеткирүү дареги</label>
+                <input id="order-address" type="text" autocomplete="street-address" placeholder="Шаар жана дарек">
+                <button class="primary-button" type="button" onclick="confirmOrder()">Буйрутма берүү</button>
+            </div>
             <p id="order-status" class="order-status" aria-live="polite"></p>
         </div>
     </div>
