@@ -1,6 +1,4 @@
 const AUTHORIZED_SELLER_EMAIL = 'yryskeldisaripov2@gmail.com';
-const AUTHORIZED_SELLER_PASSWORD_HASH =
-    'd5ddce26a3ea8539befc5c1284cb87f662c6e6b299be3f40fd7a05b1107030c2';
 
 function isAuthorizedSellerEmail(email) {
     return typeof email === 'string' &&
@@ -251,16 +249,6 @@ function saveAccount(account) {
     localStorage.setItem('artlineAccount', JSON.stringify(account));
 }
 
-async function hashPassword(password) {
-    const bytes = new TextEncoder().encode(password);
-    const digest = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest))
-        .map(function (byte) {
-            return byte.toString(16).padStart(2, '0');
-        })
-        .join('');
-}
-
 function isGmailAddress(value) {
     return /^[a-z0-9._%+-]+@gmail\.com$/i.test(value.trim());
 }
@@ -325,21 +313,15 @@ function renderAccount() {
 async function registerAccount() {
     const name = document.getElementById('reg-name').value.trim();
     const contact = document.getElementById('reg-contact').value.trim();
-    const password = document.getElementById('reg-password').value;
     const role = document.getElementById('reg-role').value;
 
-    if (!name || !contact || !password) {
+    if (!name || !contact) {
         alert('Бардык талааларды толтуруңуз.');
         return;
     }
 
     if (!isGmailAddress(contact)) {
         alert('Gmail дарегин туура киргизиңиз (мисалы: name@gmail.com).');
-        return;
-    }
-
-    if (password.length < 6) {
-        alert('Пароль кеминде 6 символдон турушу керек.');
         return;
     }
 
@@ -351,7 +333,6 @@ async function registerAccount() {
     const account = {
         name: name,
         contact: contact.trim().toLowerCase(),
-        passwordHash: await hashPassword(password),
         role: role,
         mode: role
     };
@@ -366,118 +347,32 @@ async function registerAccount() {
     }
 }
 
-function openForgotPassword() {
-    const loginContact = document.getElementById('login-contact').value.trim();
-    closeModal('login-modal');
-    document.getElementById('reset-contact').value = loginContact;
-    openModal('forgot-password-modal');
-}
-
-async function resetPassword() {
-    const contact = document.getElementById('reset-contact').value.trim();
-    const password = document.getElementById('reset-password').value;
-    const confirmation = document.getElementById('reset-password-confirm').value;
-    let account = readAccount();
-
-    if (!isGmailAddress(contact)) {
-        alert('Gmail дарегин туура киргизиңиз.');
-        return;
-    }
-
-    if (!account || contact.toLowerCase() !== String(account.contact).trim().toLowerCase()) {
-        if (isAuthorizedSellerEmail(contact)) {
-            account = {
-                name: 'Владелец',
-                contact: AUTHORIZED_SELLER_EMAIL,
-                role: 'employee',
-                mode: 'employee'
-            };
-        } else {
-            alert('Бул Gmail дареги менен аккаунт табылган жок.');
-            return;
-        }
-    }
-
-    if (password.length < 6) {
-        alert('Жаңы пароль кеминде 6 символдон турушу керек.');
-        return;
-    }
-
-    if (password !== confirmation) {
-        alert('Парольдор дал келбейт.');
-        return;
-    }
-
-    account.password = undefined;
-    account.passwordHash = await hashPassword(password);
-    saveAccount(account);
-
-    document.getElementById('reset-password').value = '';
-    document.getElementById('reset-password-confirm').value = '';
-    closeModal('forgot-password-modal');
-    alert('Пароль ийгиликтүү жаңырды.');
-    openModal('login-modal');
-}
-
-async function loginAccount() {
+function loginAccount() {
     const contact = document.getElementById('login-contact').value.trim();
-    const password = document.getElementById('login-password').value;
-    let account = readAccount();
-
-    if (isAuthorizedSellerEmail(contact)) {
-        const passwordHash = await hashPassword(password);
-        const ownerAccountMatches =
-            passwordHash === AUTHORIZED_SELLER_PASSWORD_HASH ||
-            (account &&
-                isAuthorizedSellerEmail(account.contact) &&
-                account.passwordHash === passwordHash);
-
-        if (!ownerAccountMatches) {
-            alert('Владелец Gmail же пароль туура эмес.');
-            return;
-        }
-
-        account = {
-            name: 'Владелец',
-            contact: AUTHORIZED_SELLER_EMAIL,
-            passwordHash: passwordHash,
-            role: 'employee',
-            mode: 'employee'
-        };
-        saveAccount(account);
-        closeModal('login-modal');
-        renderAccount();
-        openSellerDashboard();
-        return;
-    }
-
-    if (!account) {
-        alert('Алгач регистрациядан өтүңүз.');
-        closeModal('login-modal');
-        openModal('registration-modal');
-        return;
-    }
 
     if (!isGmailAddress(contact)) {
         alert('Gmail дарегин туура киргизиңиз.');
         return;
     }
 
-    const passwordHash = await hashPassword(password);
-    const matchesLegacyPassword = account.password === password;
+    const gmail = contact.trim().toLowerCase();
+    let account = readAccount();
+    const existingAccount = account &&
+        String(account.contact).trim().toLowerCase() === gmail;
 
-    if (contact.trim().toLowerCase() !== String(account.contact).trim().toLowerCase() ||
-        (!account.passwordHash && !matchesLegacyPassword) ||
-        (account.passwordHash && passwordHash !== account.passwordHash)) {
-        alert('Email/телефон же пароль туура эмес.');
-        return;
+    if (!existingAccount) {
+        account = {
+            name: gmail.split('@')[0].replace(/[._]+/g, ' '),
+            contact: gmail,
+            role: isAuthorizedSellerEmail(gmail) ? 'employee' : 'buyer',
+            mode: isAuthorizedSellerEmail(gmail) ? 'employee' : 'buyer'
+        };
+    } else if (account.role === 'employee' && !isAuthorizedSellerEmail(gmail)) {
+        account.role = 'buyer';
+        account.mode = 'buyer';
     }
 
-    if (account.password && !account.passwordHash) {
-        account.password = undefined;
-        account.passwordHash = passwordHash;
-        saveAccount(account);
-    }
+    saveAccount(account);
 
     closeModal('login-modal');
     renderAccount();

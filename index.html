@@ -205,15 +205,12 @@
             <input id="reg-name" type="text" placeholder="Аты-жөнүңүз">
             <label for="reg-contact">Gmail дареги</label>
             <input id="reg-contact" type="email" autocomplete="email" placeholder="example@gmail.com">
-            <label for="reg-password">Пароль</label>
-            <input id="reg-password" type="password" autocomplete="new-password" minlength="6" placeholder="Кеминде 6 символ">
             <label for="reg-role">Ролуңуз</label>
             <select id="reg-role">
                 <option value="buyer">Кардар</option>
                 <option value="employee">Кызматкер</option>
             </select>
             <button class="primary-button" type="button" onclick="registerAccount()">Катталуу</button>
-            <p class="account-security-note">Бул Gmail паролу эмес — ушул сайтка өзүнчө пароль.</p>
         </div>
     </div>
 
@@ -234,26 +231,8 @@
             <h2 id="login-title">Кирүү</h2>
             <label for="login-contact">Gmail дареги</label>
             <input id="login-contact" type="email" autocomplete="email" placeholder="example@gmail.com">
-            <label for="login-password">Пароль</label>
-            <input id="login-password" type="password" autocomplete="current-password" placeholder="Пароль">
             <button class="primary-button" type="button" onclick="loginAccount()">Кабинетке кирүү</button>
-            <button class="account-link-button" type="button" onclick="openForgotPassword()">Паролду унуттуңуз</button>
             <button class="account-link-button" type="button" onclick="startSellerRegistration()">Сатуучу катары катталуу</button>
-        </div>
-    </div>
-
-    <div id="forgot-password-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="forgot-password-title">
-        <div class="modal-card">
-            <button class="close" type="button" onclick="closeModal('forgot-password-modal')" aria-label="Жабуу">×</button>
-            <p class="kicker">Аккаунтту калыбына келтирүү</p>
-            <h2 id="forgot-password-title">Паролду жаңылоо</h2>
-            <label for="reset-contact">Gmail дареги</label>
-            <input id="reset-contact" type="email" autocomplete="email" placeholder="example@gmail.com">
-            <label for="reset-password">Жаңы пароль</label>
-            <input id="reset-password" type="password" autocomplete="new-password" minlength="6" placeholder="Кеминде 6 символ">
-            <label for="reset-password-confirm">Жаңы парольду кайталаңыз</label>
-            <input id="reset-password-confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Жаңы пароль">
-            <button class="primary-button" type="button" onclick="resetPassword()">Паролду жаңылоо</button>
         </div>
     </div>
 
