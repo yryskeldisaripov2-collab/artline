@@ -714,6 +714,56 @@ footer a {
     font-weight: 700;
 }
 
+.order-tracking,
+.seller-orders {
+    grid-column: 1 / -1;
+}
+
+.tracking-card,
+.seller-order-card {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.tracking-card h3,
+.seller-order-card h3 {
+    margin-bottom: 10px;
+}
+
+.tracking-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.tracking-step {
+    min-height: 68px;
+    padding: 8px;
+    border-radius: 7px;
+    background: #f1f1ed;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.78rem;
+}
+
+.tracking-step.active {
+    background: #e5efe9;
+    color: #39775f;
+    font-weight: 800;
+}
+
+.seller-order-card select {
+    width: 100%;
+    height: 42px;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid #d7d6d0;
+    border-radius: 5px;
+}
+
 .google-button {
     width: 100%;
     min-height: 44px;

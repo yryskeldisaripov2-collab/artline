@@ -249,9 +249,107 @@ function confirmOrder() {
         return;
     }
 
+    const order = {
+        id: 'AR-' + Date.now().toString().slice(-8),
+        name: name,
+        address: address,
+        artwork: selectedArtwork,
+        price: selectedPrice,
+        status: 'Кабыл алынды',
+        createdAt: new Date().toISOString()
+    };
+    const orders = readOrders();
+    orders.unshift(order);
+    saveOrders(orders);
+
     document.getElementById('order-name').value = '';
     document.getElementById('order-address').value = '';
-    status.textContent = 'Буйрутма кабыл алынды.';
+    status.textContent = 'Буйрутма кабыл алынды. Номери: ' + order.id;
+    renderOrders();
+
+    const message =
+        'Жаңы буйрутма: ' + order.id + '\n' +
+        'Сүрөт: ' + order.artwork + '\n' +
+        'Баасы: ' + order.price.toLocaleString('ky-KG') + ' сом\n' +
+        'Кардар: ' + order.name + '\n' +
+        'Дарек: ' + order.address;
+    window.open(
+        'https://wa.me/996557506107?text=' + encodeURIComponent(message),
+        '_blank'
+    );
+}
+
+function readOrders() {
+    try {
+        return JSON.parse(localStorage.getItem('artlineOrders')) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveOrders(orders) {
+    localStorage.setItem('artlineOrders', JSON.stringify(orders));
+}
+
+function orderStatusIndex(status) {
+    return ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].indexOf(status);
+}
+
+function renderOrders() {
+    const buyerContainer = document.getElementById('buyer-orders');
+    const sellerContainer = document.getElementById('seller-orders');
+    const orders = readOrders();
+
+    if (buyerContainer) {
+        buyerContainer.replaceChildren();
+        orders.forEach(function (order) {
+            const activeIndex = orderStatusIndex(order.status);
+            const card = document.createElement('article');
+            card.className = 'tracking-card';
+            card.innerHTML =
+                '<h3>' + escapeHtml(order.artwork) + ' — ' + escapeHtml(order.id) + '</h3>' +
+                '<p>' + escapeHtml(order.address) + '</p>' +
+                '<div class="tracking-steps">' +
+                    ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].map(function (step, index) {
+                        return '<div class="tracking-step ' + (index <= activeIndex ? 'active' : '') + '">' +
+                            (index + 1) + '. ' + step + '</div>';
+                    }).join('') +
+                '</div>';
+            buyerContainer.appendChild(card);
+        });
+    }
+
+    if (sellerContainer) {
+        sellerContainer.replaceChildren();
+        if (!orders.length) {
+            sellerContainer.innerHTML = '<p>Буйрутмалар азыр жок.</p>';
+            return;
+        }
+        orders.forEach(function (order, index) {
+            const card = document.createElement('article');
+            card.className = 'seller-order-card';
+            card.innerHTML =
+                '<h3>' + escapeHtml(order.id) + ' — ' + escapeHtml(order.artwork) + '</h3>' +
+                '<p><strong>Кардар:</strong> ' + escapeHtml(order.name) + '</p>' +
+                '<p><strong>Дарек:</strong> ' + escapeHtml(order.address) + '</p>' +
+                '<label>Жеткирүү статусу</label>' +
+                '<select data-order-index="' + index + '">' +
+                    ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].map(function (step) {
+                        return '<option value="' + step + '"' +
+                            (order.status === step ? ' selected' : '') + '>' + step + '</option>';
+                    }).join('') +
+                '</select>';
+            sellerContainer.appendChild(card);
+        });
+        sellerContainer.querySelectorAll('[data-order-index]').forEach(function (select) {
+            select.addEventListener('change', function () {
+                const ordersToUpdate = readOrders();
+                ordersToUpdate[Number(select.dataset.orderIndex)].status = select.value;
+                saveOrders(ordersToUpdate);
+                renderOrders();
+            });
+        });
+    }
 }
 
 function readAccount() {
@@ -528,3 +626,4 @@ document.getElementById('sell-art-form').addEventListener('submit', function (ev
 renderAccount();
 renderSellerArts();
 loadDeliveryInfo();
+renderOrders();
