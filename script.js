@@ -1,4 +1,6 @@
 const AUTHORIZED_SELLER_EMAIL = 'yryskeldisaripov2@gmail.com';
+const AUTHORIZED_SELLER_PASSWORD_HASH =
+    'd5ddce26a3ea8539befc5c1284cb87f662c6e6b299be3f40fd7a05b1107030c2';
 
 function isAuthorizedSellerEmail(email) {
     return typeof email === 'string' &&
@@ -375,7 +377,7 @@ async function resetPassword() {
     const contact = document.getElementById('reset-contact').value.trim();
     const password = document.getElementById('reset-password').value;
     const confirmation = document.getElementById('reset-password-confirm').value;
-    const account = readAccount();
+    let account = readAccount();
 
     if (!isGmailAddress(contact)) {
         alert('Gmail дарегин туура киргизиңиз.');
@@ -383,8 +385,17 @@ async function resetPassword() {
     }
 
     if (!account || contact.toLowerCase() !== String(account.contact).trim().toLowerCase()) {
-        alert('Бул Gmail дареги менен аккаунт табылган жок.');
-        return;
+        if (isAuthorizedSellerEmail(contact)) {
+            account = {
+                name: 'Владелец',
+                contact: AUTHORIZED_SELLER_EMAIL,
+                role: 'employee',
+                mode: 'employee'
+            };
+        } else {
+            alert('Бул Gmail дареги менен аккаунт табылган жок.');
+            return;
+        }
     }
 
     if (password.length < 6) {
@@ -411,7 +422,34 @@ async function resetPassword() {
 async function loginAccount() {
     const contact = document.getElementById('login-contact').value.trim();
     const password = document.getElementById('login-password').value;
-    const account = readAccount();
+    let account = readAccount();
+
+    if (isAuthorizedSellerEmail(contact)) {
+        const passwordHash = await hashPassword(password);
+        const ownerAccountMatches =
+            passwordHash === AUTHORIZED_SELLER_PASSWORD_HASH ||
+            (account &&
+                isAuthorizedSellerEmail(account.contact) &&
+                account.passwordHash === passwordHash);
+
+        if (!ownerAccountMatches) {
+            alert('Владелец Gmail же пароль туура эмес.');
+            return;
+        }
+
+        account = {
+            name: 'Владелец',
+            contact: AUTHORIZED_SELLER_EMAIL,
+            passwordHash: passwordHash,
+            role: 'employee',
+            mode: 'employee'
+        };
+        saveAccount(account);
+        closeModal('login-modal');
+        renderAccount();
+        openSellerDashboard();
+        return;
+    }
 
     if (!account) {
         alert('Алгач регистрациядан өтүңүз.');
