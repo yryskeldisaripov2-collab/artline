@@ -2,6 +2,9 @@ const AUTHORIZED_SELLER_EMAIL = 'yryskeldisaripov2@gmail.com';
 
 const translations = {
     ky: {
+        shopNav: 'Дүкөн',
+        shopKicker: 'Сүрөтчү үчүн баардык',
+        shopTitle: 'Чийүү жана сүрөт тартуу буюмдары',
         contacts: 'Контакты',
         heroKicker: 'Автордук сүрөттөр',
         heroTitle: 'Мейкиндиңизге жан кошуңуз',
@@ -22,6 +25,9 @@ const translations = {
         reviewPlaceholder: 'Эмгек жөнүндө пикириңиз'
     },
     ru: {
+        shopNav: 'Магазин',
+        shopKicker: 'Всё для художника',
+        shopTitle: 'Принадлежности для рисования и живописи',
         contacts: 'Контакты',
         heroKicker: 'Авторские картины',
         heroTitle: 'Добавьте характер своему интерьеру',
@@ -42,6 +48,9 @@ const translations = {
         reviewPlaceholder: 'Ваш отзыв о работе'
     },
     en: {
+        shopNav: 'Shop',
+        shopKicker: 'Everything for artists',
+        shopTitle: 'Drawing and painting supplies',
         contacts: 'Contacts',
         heroKicker: 'Original artworks',
         heroTitle: 'Add character to your space',
@@ -301,7 +310,137 @@ function openGeneralOrder() {
         'Өлчөмү, стили жана баасы менен байланышабыз';
 }
 
+const shopProducts = [
+    { id: 'pencil-set', name: 'Карандаш набору', description: 'Графиттик 12 карандаш', price: 2200, icon: '✏️' },
+    { id: 'watercolor-set', name: 'Акварель боёк', description: '24 түстүү профессионал набор', price: 6500, icon: '🎨' },
+    { id: 'brush-set', name: 'Щетка набору', description: 'Акварель жана акрил 10 щетка', price: 2800, icon: '🖌️' },
+    { id: 'canvas', name: 'Холст', description: 'Каркас холст, 30 × 40 см', price: 950, icon: '🖼️' },
+    { id: 'oil-set', name: 'Майлуу боёк', description: '12 түстүү майлуу боёк', price: 8900, icon: '🧴' },
+    { id: 'sketchbook', name: 'Скетчбук', description: 'Альбом, 50 барак, 160 г/м²', price: 1200, icon: '📒' }
+];
+
+function readCart() {
+    try {
+        return JSON.parse(localStorage.getItem('artlineCart')) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem('artlineCart', JSON.stringify(cart));
+}
+
+function renderShop() {
+    const grid = document.getElementById('shop-grid');
+    if (!grid) return;
+    const language = localStorage.getItem('artlineLanguage') || 'ky';
+    const names = language === 'ru'
+        ? ['Набор карандашей', 'Акварельные краски', 'Набор кистей', 'Холст', 'Масляные краски', 'Скетчбук']
+        : language === 'en'
+            ? ['Pencil set', 'Watercolor set', 'Brush set', 'Canvas', 'Oil paint set', 'Sketchbook']
+            : ['Карандаш набору', 'Акварель боёк', 'Щетка набору', 'Холст', 'Майлуу боёк', 'Скетчбук'];
+
+    grid.replaceChildren();
+    shopProducts.forEach(function (product, index) {
+        const card = document.createElement('article');
+        card.className = 'shop-card';
+        card.innerHTML =
+            '<div class="shop-visual" aria-hidden="true">' + product.icon + '</div>' +
+            '<div class="shop-info">' +
+                '<h3>' + escapeHtml(names[index]) + '</h3>' +
+                '<p>' + escapeHtml(product.description) + '</p>' +
+                '<div class="shop-buy-row">' +
+                    '<strong>' + product.price.toLocaleString('ky-KG') + ' сом</strong>' +
+                    '<button type="button" data-add-cart="' + product.id + '">' +
+                        (language === 'ru' ? 'В корзину' : language === 'en' ? 'Add to cart' : 'Корзинага') +
+                    '</button>' +
+                '</div>' +
+            '</div>';
+        grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('[data-add-cart]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            addToCart(button.dataset.addCart);
+        });
+    });
+}
+
+function addToCart(productId) {
+    const product = shopProducts.find(function (item) {
+        return item.id === productId;
+    });
+    if (!product) return;
+    const cart = readCart();
+    cart.push(product);
+    saveCart(cart);
+    renderCart();
+}
+
+function removeCartItem(index) {
+    const cart = readCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+function renderCart() {
+    const cart = readCart();
+    const cartCount = document.getElementById('cart-count');
+    const cartTitle = document.getElementById('cart-title');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkout = document.getElementById('cart-checkout');
+    if (cartCount) cartCount.textContent = String(cart.length);
+    if (cartTitle) cartTitle.textContent = 'Корзина (' + cart.length + ')';
+    if (!cartItems || !cartTotal) return;
+
+    cartItems.replaceChildren();
+    if (!cart.length) {
+        cartItems.innerHTML = '<p>Корзинаңыз азыр бош.</p>';
+        cartTotal.textContent = '';
+        if (checkout) checkout.hidden = true;
+        return;
+    }
+
+    if (checkout) checkout.hidden = false;
+    let total = 0;
+    cart.forEach(function (product, index) {
+        total += product.price;
+        const item = document.createElement('div');
+        item.className = 'cart-item';
+        item.innerHTML =
+            '<span>' + escapeHtml(product.name) + '</span>' +
+            '<strong>' + product.price.toLocaleString('ky-KG') + ' сом</strong>' +
+            '<button type="button" aria-label="Өчүрүү" data-remove-cart="' + index + '">×</button>';
+        cartItems.appendChild(item);
+    });
+    cartTotal.textContent = 'Жалпы: ' + total.toLocaleString('ky-KG') + ' сом';
+
+    cartItems.querySelectorAll('[data-remove-cart]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            removeCartItem(Number(button.dataset.removeCart));
+        });
+    });
+}
+
+function checkoutCart() {
+    const cart = readCart();
+    if (!cart.length) return;
+    const total = cart.reduce(function (sum, product) {
+        return sum + product.price;
+    }, 0);
+    const items = cart.map(function (product) {
+        return '- ' + product.name + ': ' + product.price.toLocaleString('ky-KG') + ' сом';
+    }).join('\n');
+    const message = 'Салам! Мен сүрөтчүлүк товарларын заказ кылдым:\n\n' +
+        items + '\n\nЖалпы: ' + total.toLocaleString('ky-KG') + ' сом';
+    window.open('https://wa.me/996557506107?text=' + encodeURIComponent(message), '_blank');
+}
+
 function openCart() {
+    renderCart();
     openModal('cart-modal');
 }
 
@@ -889,6 +1028,8 @@ renderAccount();
 renderSellerArts();
 loadDeliveryInfo();
 renderOrders();
+renderShop();
+renderCart();
 
 const languageSelect = document.getElementById('language-select');
 if (languageSelect) {
@@ -897,6 +1038,8 @@ if (languageSelect) {
     applyLanguage(savedLanguage);
     languageSelect.addEventListener('change', function () {
         applyLanguage(languageSelect.value);
+        renderShop();
+        renderCart();
     });
 }
 

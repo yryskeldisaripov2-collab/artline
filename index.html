@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171a22">
     <title>ArtLine — Автордук эмгектер</title>
-    <link rel="stylesheet" href="index.css?v=12">
+    <link rel="stylesheet" href="index.css?v=13">
 </head>
 <body>
     <header class="topbar">
@@ -16,7 +16,9 @@
                 <option value="ru">RU</option>
                 <option value="en">EN</option>
             </select>
+            <a href="#shop" data-i18n="shopNav">Дүкөн</a>
             <a href="#contact" data-i18n="contacts">Контакты</a>
+            <button id="cart-nav-button" class="outline-nav-button" type="button" onclick="openCart()">Корзина <span id="cart-count">0</span></button>
             <button id="seller-nav-button" class="outline-nav-button seller-nav-button" type="button" onclick="openSellerDashboard()" hidden>Кабинет владельца</button>
             <button id="login-nav-button" class="outline-nav-button account-nav-button" type="button" onclick="openModal('login-modal')" hidden>Кабинет</button>
         </nav>
@@ -122,6 +124,14 @@
                     </div>
                 </article>
             </div>
+        </section>
+
+        <section id="shop" class="section shop-section">
+            <div class="section-heading">
+                <p class="kicker" data-i18n="shopKicker">Сүрөтчү үчүн баардык</p>
+                <h2 data-i18n="shopTitle">Чийүү жана сүрөт тартуу буюмдары</h2>
+            </div>
+            <div id="shop-grid" class="shop-grid"></div>
         </section>
 
         <section id="price" class="section price-section">
@@ -235,8 +245,10 @@
             <button class="close" type="button" onclick="closeModal('cart-modal')" aria-label="Жабуу">×</button>
             <p class="kicker">Сатып алуулар</p>
             <h2 id="cart-title">Корзина (0)</h2>
-            <p>Корзинаңыз азыр бош.</p>
-            <a class="primary-button" href="#gallery" onclick="closeModal('cart-modal')">Галереяга өтүү</a>
+            <div id="cart-items" class="cart-items"></div>
+            <strong id="cart-total" class="cart-total"></strong>
+            <button id="cart-checkout" class="primary-button" type="button" onclick="checkoutCart()">Заказ берүү</button>
+            <a class="primary-button" href="#shop" onclick="closeModal('cart-modal')">Дүкөнгө кайтуу</a>
         </div>
     </div>
 
@@ -312,6 +324,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>
