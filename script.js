@@ -311,12 +311,12 @@ function openGeneralOrder() {
 }
 
 const shopProducts = [
-    { id: 'pencil-set', name: 'Карандаш набору', description: 'Графиттик 12 карандаш', price: 2200, icon: '✏️', image: 'images/pencil-set.png' },
+    { id: 'pencil-set', name: 'Карандаш набору', description: 'Графиттик 12 карандаш', price: 2200, icon: '✏️', image: 'images/graphite-pencils.jpg' },
     { id: 'watercolor-set', name: 'Акварель боёк', description: '24 түстүү профессионал набор', price: 6500, icon: '🎨', image: 'images/watercolor-set.png' },
-    { id: 'brush-set', name: 'Щетка набору', description: 'Акварель жана акрил 10 щетка', price: 2800, icon: '🖌️' },
-    { id: 'canvas', name: 'Холст', description: 'Каркас холст, 30 × 40 см', price: 950, icon: '🖼️' },
-    { id: 'oil-set', name: 'Майлуу боёк', description: '12 түстүү майлуу боёк', price: 8900, icon: '🧴' },
-    { id: 'sketchbook', name: 'Скетчбук', description: 'Альбом, 50 барак, 160 г/м²', price: 1200, icon: '📒' }
+    { id: 'brush-set', name: 'Щетка набору', description: 'Акварель жана акрил 10 щетка', price: 2800, icon: '🖌️', image: 'images/brush-set.jpg' },
+    { id: 'canvas', name: 'Холст', description: 'Каркас холст, 30 × 40 см', price: 950, icon: '🖼️', image: 'images/canvas.jpg' },
+    { id: 'oil-set', name: 'Майлуу боёк', description: '12 түстүү майлуу боёк', price: 8900, icon: '🧴', image: 'images/oil-set.jpg' },
+    { id: 'sketchbook', name: 'Скетчбук', description: 'Альбом, 50 барак, 160 г/м²', price: 1200, icon: '📒', image: 'images/sketchbook.jpg' }
 ];
 
 function readCart() {
