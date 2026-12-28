@@ -85,6 +85,123 @@ function applyLanguage(language) {
         const key = element.dataset.i18n;
         if (dictionary[key]) element.textContent = dictionary[key];
     });
+    const textMap = language === 'ru'
+        ? {
+            '#seller-nav-button': 'Кабинет владельца',
+            '#login-nav-button': 'Кабинет',
+            '.menu-button': 'Меню',
+            '.art-card:nth-child(1) .status': 'Новое',
+            '.art-card:nth-child(2) .status': 'Единственное',
+            '.art-card:nth-child(3) .status': 'Уникальная работа',
+            '.art-card:nth-child(1) h3': 'Утро Ала-Тоо',
+            '.art-card:nth-child(2) h3': 'Тишина Иссык-Куля',
+            '.art-card:nth-child(3) h3': 'Дневной город',
+            '.art-card:nth-child(1) .art-info p': 'Акрил, 60 × 80 см',
+            '.art-card:nth-child(2) .art-info p': 'Акварель, 50 × 70 см',
+            '.art-card:nth-child(3) .art-info p': 'Масло, 70 × 90 см',
+            '.art-card .art-info button:not(.negotiate-button)': 'Купить',
+            '.art-card .negotiate-button': 'Договориться',
+            'label[for="width"]': 'Ширина (см)',
+            'label[for="height"]': 'Высота (см)',
+            'label[for="material"]': 'Материал',
+            'label[for="delivery-city"]': 'Город доставки',
+            'label[for="delivery-address"]': 'Адрес доставки',
+            'label[for="delivery-phone"]': 'Номер телефона',
+            'button[onclick="calculatePrice()"]': 'Рассчитать цену',
+            'button[onclick="saveDeliveryInfo()"]': 'Сохранить данные доставки',
+            '#account .kicker': 'Личный кабинет',
+            '#account .outline-button': 'Выйти',
+            '#buyer-panel article:nth-child(1) span': 'Покупки',
+            '#buyer-panel article:nth-child(2) span': 'Избранное',
+            '#buyer-panel article:nth-child(3) span': 'В доставке',
+            '#employee-panel article:nth-child(1) span': 'Выполненные работы',
+            '#employee-panel article:nth-child(2) span': 'Новые запросы',
+            '#employee-panel article:nth-child(3) span': 'Размещённые работы',
+            '.seller-dashboard .kicker': 'Кабинет владельца',
+            '.employee-art-form h3': 'Разместите свою картину на продажу',
+            '.employee-art-form p': 'Введите название, цену, автора и загрузите фотографию.',
+            'label[for="sell-art-title"]': 'Название картины',
+            'label[for="sell-art-author"]': 'Имя автора',
+            'label[for="sell-art-price"]': 'Цена',
+            'label[for="sell-art-image"]': 'Файл картины',
+            '#sell-art-form .primary-button': 'Добавить в галерею',
+            '#registration-modal .kicker': 'Новый аккаунт',
+            '#registration-title': 'Регистрация',
+            'label[for="reg-name"]': 'Имя',
+            'label[for="reg-contact"]': 'Gmail адрес',
+            'label[for="reg-role"]': 'Роль',
+            '#cart-modal .kicker': 'Покупки',
+            '#cart-title': 'Корзина (0)',
+            '#cart-modal p': 'Корзина пуста.',
+            '#cart-modal a': 'Перейти в галерею',
+            '#login-modal .kicker': 'Личный кабинет',
+            '#login-title': 'Вход',
+            'label[for="login-contact"]': 'Gmail адрес',
+            '#login-modal .primary-button': 'Войти в кабинет',
+            '#login-modal .account-link-button': 'Зарегистрироваться как продавец',
+            '#art-modal > .modal-card > .kicker': 'Авторская работа',
+            '#art-modal-buy': 'Купить',
+            '#art-modal-negotiate': 'Договориться',
+            '.art-details div:nth-child(1) span': 'Автор',
+            '.art-details div:nth-child(2) span': 'Год',
+            '.art-details div:nth-child(3) span': 'Цена',
+            '#order-modal .kicker': 'Заказ',
+            'label[for="order-name"]': 'Имя',
+            'label[for="order-address"]': 'Адрес доставки',
+            '#payment-qr-section .kicker': 'Оплата',
+            '#payment-qr-section p': 'Откройте QR-код в мобильном банке и переведите сумму покупки.',
+            '#payment-qr-section .outline-button': 'Акча түштү деп текшерүү',
+            '#delivery-confirmation .primary-button': 'Оформить заказ',
+            'footer p': 'Авторские картины и индивидуальные заказы.'
+        }
+        : null;
+
+    if (textMap) {
+        Object.keys(textMap).forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (element) {
+                element.textContent = textMap[selector];
+            });
+        });
+    }
+
+    const russianPlaceholders = language === 'ru'
+        ? {
+            width: '50',
+            height: '70',
+            'delivery-city': 'Бишкек',
+            'delivery-address': 'Улица, дом, квартира',
+            'delivery-phone': '+996 ___ ___ ___',
+            'sell-art-title': 'Например: Летняя долина',
+            'sell-art-author': 'Ваше имя',
+            'sell-art-price': 'Например: 12500',
+            'reg-name': 'Ваше имя',
+            'reg-contact': 'example@gmail.com',
+            'login-contact': 'example@gmail.com',
+            'order-name': 'Ваше имя',
+            'order-address': 'Город и адрес'
+        }
+        : null;
+    if (russianPlaceholders) {
+        Object.keys(russianPlaceholders).forEach(function (id) {
+            const element = document.getElementById(id);
+            if (element) element.placeholder = russianPlaceholders[id];
+        });
+        const material = document.getElementById('material');
+        if (material) {
+            material.options[0].text = 'Акварель';
+            material.options[1].text = 'Акрил';
+            material.options[2].text = 'Масло';
+        }
+        const role = document.getElementById('reg-role');
+        if (role) {
+            role.options[0].text = 'Покупатель';
+            role.options[1].text = 'Продавец';
+        }
+        const accountTitle = document.getElementById('account-title');
+        if (accountTitle && accountTitle.textContent.indexOf('Кош келиңиз') !== -1) {
+            accountTitle.textContent = 'Добро пожаловать';
+        }
+    }
     const nameInput = document.getElementById('review-name');
     const reviewInput = document.getElementById('review-text');
     if (nameInput) nameInput.placeholder = dictionary.namePlaceholder;
@@ -282,6 +399,26 @@ document.querySelectorAll('[data-negotiate-title]').forEach(function (button) {
     });
 });
 
+function localizedArtworkText(title) {
+    const language = localStorage.getItem('artlineLanguage') || 'ky';
+    if (language !== 'ru') return null;
+    const values = {
+        'Ала-Тоо таңы': {
+            title: 'Утро Ала-Тоо',
+            description: 'Работа в технике акрила, передающая утренний свет кыргызской природы.'
+        },
+        'Ысык-Көл тынычтыгы': {
+            title: 'Тишина Иссык-Куля',
+            description: 'Акварельная работа, передающая спокойствие и свет Иссык-Куля.'
+        },
+        'Күндүзгү шаар': {
+            title: 'Дневной город',
+            description: 'Работа маслом, передающая дневную энергию и архитектурный колорит города.'
+        }
+    };
+    return values[title] || null;
+}
+
 function readReviews(title) {
     try {
         const reviews = JSON.parse(localStorage.getItem('artlineReviews')) || {};
@@ -315,13 +452,16 @@ document.querySelectorAll('[data-view-title]').forEach(function (button) {
         const description = button.dataset.viewDescription;
         const preview = button.querySelector('svg');
         selectedReviewArtwork = title;
+        const localized = localizedArtworkText(title);
 
-        document.getElementById('art-modal-title').textContent = title;
+        document.getElementById('art-modal-title').textContent =
+            localized ? localized.title : title;
         document.getElementById('art-modal-author').textContent = author;
         document.getElementById('art-modal-year').textContent = year;
         document.getElementById('art-modal-price').textContent =
             price.toLocaleString('ky-KG') + ' сом';
-        document.getElementById('art-modal-description').textContent = description;
+        document.getElementById('art-modal-description').textContent =
+            localized ? localized.description : description;
         document.getElementById('art-modal-preview').replaceChildren(
             preview.cloneNode(true)
         );
@@ -346,10 +486,13 @@ function confirmOrder() {
     const name = document.getElementById('order-name').value.trim();
     const address = document.getElementById('order-address').value.trim();
     const status = document.getElementById('order-status');
+    const language = localStorage.getItem('artlineLanguage') || 'ky';
 
     if (!name || !address) {
         status.textContent = '';
-        alert('Аты-жөнүңүздү жана жеткирүү дарегиңизди толтуруңуз.');
+        alert(language === 'ru'
+            ? 'Введите имя и адрес доставки.'
+            : 'Аты-жөнүңүздү жана жеткирүү дарегиңизди толтуруңуз.');
         return;
     }
 
@@ -359,7 +502,7 @@ function confirmOrder() {
         address: address,
         artwork: selectedArtwork,
         price: selectedPrice,
-        status: 'Кабыл алынды',
+        status: language === 'ru' ? 'Принят' : 'Кабыл алынды',
         createdAt: new Date().toISOString()
     };
     const orders = readOrders();
@@ -368,7 +511,9 @@ function confirmOrder() {
 
     document.getElementById('order-name').value = '';
     document.getElementById('order-address').value = '';
-    status.textContent = 'Буйрутма кабыл алынды. Номери: ' + order.id;
+    status.textContent = language === 'ru'
+        ? 'Заказ принят. Номер: ' + order.id
+        : 'Буйрутма кабыл алынды. Номери: ' + order.id;
     renderOrders();
 
     const message =
@@ -396,13 +541,23 @@ function saveOrders(orders) {
 }
 
 function orderStatusIndex(status) {
-    return ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].indexOf(status);
+    const statusMap = {
+        'Кабыл алынды': 0, 'Принят': 0,
+        'Жыйналууда': 1, 'Собирается': 1,
+        'Жолдо': 2, 'В пути': 2,
+        'Жеткирилди': 3, 'Доставлен': 3
+    };
+    return statusMap[status] !== undefined ? statusMap[status] : 0;
 }
 
 function renderOrders() {
     const buyerContainer = document.getElementById('buyer-orders');
     const sellerContainer = document.getElementById('seller-orders');
     const orders = readOrders();
+    const language = localStorage.getItem('artlineLanguage') || 'ky';
+    const steps = language === 'ru'
+        ? ['Принят', 'Собирается', 'В пути', 'Доставлен']
+        : ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'];
 
     if (buyerContainer) {
         buyerContainer.replaceChildren();
@@ -414,7 +569,7 @@ function renderOrders() {
                 '<h3>' + escapeHtml(order.artwork) + ' — ' + escapeHtml(order.id) + '</h3>' +
                 '<p>' + escapeHtml(order.address) + '</p>' +
                 '<div class="tracking-steps">' +
-                    ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].map(function (step, index) {
+                    steps.map(function (step, index) {
                         return '<div class="tracking-step ' + (index <= activeIndex ? 'active' : '') + '">' +
                             (index + 1) + '. ' + step + '</div>';
                     }).join('') +
@@ -426,7 +581,9 @@ function renderOrders() {
     if (sellerContainer) {
         sellerContainer.replaceChildren();
         if (!orders.length) {
-            sellerContainer.innerHTML = '<p>Буйрутмалар азыр жок.</p>';
+            sellerContainer.innerHTML = language === 'ru'
+                ? '<p>Заказов пока нет.</p>'
+                : '<p>Буйрутмалар азыр жок.</p>';
             return;
         }
         orders.forEach(function (order, index) {
@@ -434,11 +591,11 @@ function renderOrders() {
             card.className = 'seller-order-card';
             card.innerHTML =
                 '<h3>' + escapeHtml(order.id) + ' — ' + escapeHtml(order.artwork) + '</h3>' +
-                '<p><strong>Кардар:</strong> ' + escapeHtml(order.name) + '</p>' +
-                '<p><strong>Дарек:</strong> ' + escapeHtml(order.address) + '</p>' +
-                '<label>Жеткирүү статусу</label>' +
+                '<p><strong>' + (language === 'ru' ? 'Клиент:' : 'Кардар:') + '</strong> ' + escapeHtml(order.name) + '</p>' +
+                '<p><strong>' + (language === 'ru' ? 'Адрес:' : 'Дарек:') + '</strong> ' + escapeHtml(order.address) + '</p>' +
+                '<label>' + (language === 'ru' ? 'Статус доставки' : 'Жеткирүү статусу') + '</label>' +
                 '<select data-order-index="' + index + '">' +
-                    ['Кабыл алынды', 'Жыйналууда', 'Жолдо', 'Жеткирилди'].map(function (step) {
+                    steps.map(function (step) {
                         return '<option value="' + step + '"' +
                             (order.status === step ? ' selected' : '') + '>' + step + '</option>';
                     }).join('') +
@@ -638,6 +795,7 @@ function escapeHtml(value) {
 function renderSellerArts() {
     const gallery = document.getElementById('art-gallery');
     const sellerList = document.getElementById('seller-art-list');
+    const language = localStorage.getItem('artlineLanguage') || 'ky';
     document.querySelectorAll('[data-seller-art]').forEach(function (card) {
         card.remove();
     });
