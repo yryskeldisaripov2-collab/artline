@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171a22">
     <title>ArtLine — Автордук эмгектер</title>
-    <link rel="stylesheet" href="index.css?v=13">
+    <link rel="stylesheet" href="index.css?v=14">
 </head>
 <body>
     <header class="topbar">
@@ -132,35 +132,6 @@
                 <h2 data-i18n="shopTitle">Чийүү жана сүрөт тартуу буюмдары</h2>
             </div>
             <div id="shop-grid" class="shop-grid"></div>
-        </section>
-
-        <section id="price" class="section price-section">
-            <div class="section-heading">
-                <p class="kicker" data-i18n="customKicker">Жеке заказ</p>
-                <h2 data-i18n="customTitle">Өлчөмүңүзгө жана стилиңизге ылайык эмгек</h2>
-            </div>
-            <div class="price-box">
-                <label for="width">Туурасы (см)</label>
-                <input id="width" type="number" min="1" placeholder="50">
-                <label for="height">Бийиктиги (см)</label>
-                <input id="height" type="number" min="1" placeholder="70">
-                <label for="material">Материал</label>
-                <select id="material">
-                    <option value="1">Акварель</option>
-                    <option value="1.5">Акрил</option>
-                    <option value="2">Майлуу боёк</option>
-                </select>
-                <button class="primary-button" type="button" onclick="calculatePrice()">Бааны эсептөө</button>
-                <p id="price-result" class="price-result" aria-live="polite"></p>
-                <label for="delivery-city">Жеткирүү шаары</label>
-                <input id="delivery-city" type="text" autocomplete="address-level2" placeholder="Бишкек">
-                <label for="delivery-address">Жеткирүү дареги</label>
-                <input id="delivery-address" type="text" autocomplete="street-address" placeholder="Көчө, үй, квартира">
-                <label for="delivery-phone">Телефон номери</label>
-                <input id="delivery-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996 ___ ___ ___">
-                <button class="outline-button" type="button" onclick="saveDeliveryInfo()">Жеткирүү маалыматтарын сактоо</button>
-                <p id="delivery-status" class="price-result" aria-live="polite"></p>
-            </div>
         </section>
 
         <section id="account" class="account-section" hidden>
@@ -324,6 +295,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14"></script>
 </body>
 </html>
