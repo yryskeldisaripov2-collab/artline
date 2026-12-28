@@ -589,7 +589,7 @@ document.querySelectorAll('[data-view-title]').forEach(function (button) {
         const year = button.dataset.viewYear;
         const price = Number(button.dataset.viewPrice);
         const description = button.dataset.viewDescription;
-        const preview = button.querySelector('svg');
+        const preview = button.querySelector('svg') || button.querySelector('img');
         selectedReviewArtwork = title;
         const localized = localizedArtworkText(title);
 
