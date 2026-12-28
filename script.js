@@ -1,5 +1,68 @@
 const AUTHORIZED_SELLER_EMAIL = 'yryskeldisaripov2@gmail.com';
 
+const translations = {
+    ky: {
+        contacts: 'Контакты',
+        heroKicker: 'Автордук сүрөттөр',
+        heroTitle: 'Мейкиндиңизге жан кошуңуз',
+        heroText: 'Табиятты, сезимди жана кыргыз өңүн чагылдырган уникалдуу эмгектер.',
+        viewCollection: 'Коллекцияны көрүү',
+        galleryKicker: 'Жаңы эмгектер',
+        galleryTitle: 'Сатууга коюлган сүрөттөр',
+        customKicker: 'Жеке заказ',
+        customTitle: 'Өлчөмүңүзгө жана стилиңизге ылайык эмгек',
+        reviews: 'Отзывы',
+        reviewName: 'Аты-жөнүңүз',
+        rating: 'Баалоо',
+        review: 'Сын-пикир',
+        sendReview: 'Оставить отзыв',
+        ownerBadge: 'Владелец кабинети',
+        myArtworks: 'Менин эмгектерим',
+        namePlaceholder: 'Аты-жөнүңүз',
+        reviewPlaceholder: 'Эмгек жөнүндө пикириңиз'
+    },
+    ru: {
+        contacts: 'Контакты',
+        heroKicker: 'Авторские картины',
+        heroTitle: 'Добавьте характер своему интерьеру',
+        heroText: 'Уникальные работы, отражающие природу, чувства и кыргызский колорит.',
+        viewCollection: 'Смотреть коллекцию',
+        galleryKicker: 'Новые работы',
+        galleryTitle: 'Картины в продаже',
+        customKicker: 'Индивидуальный заказ',
+        customTitle: 'Картина по вашему размеру и стилю',
+        reviews: 'Отзывы',
+        reviewName: 'Имя',
+        rating: 'Оценка',
+        review: 'Комментарий',
+        sendReview: 'Оставить отзыв',
+        ownerBadge: 'Кабинет владельца',
+        myArtworks: 'Мои работы',
+        namePlaceholder: 'Ваше имя',
+        reviewPlaceholder: 'Ваш отзыв о работе'
+    },
+    en: {
+        contacts: 'Contacts',
+        heroKicker: 'Original artworks',
+        heroTitle: 'Add character to your space',
+        heroText: 'Unique works reflecting nature, emotion and Kyrgyz character.',
+        viewCollection: 'View collection',
+        galleryKicker: 'New artworks',
+        galleryTitle: 'Paintings for sale',
+        customKicker: 'Custom order',
+        customTitle: 'Artwork tailored to your size and style',
+        reviews: 'Reviews',
+        reviewName: 'Name',
+        rating: 'Rating',
+        review: 'Comment',
+        sendReview: 'Leave a review',
+        ownerBadge: 'Owner dashboard',
+        myArtworks: 'My artworks',
+        namePlaceholder: 'Your name',
+        reviewPlaceholder: 'Your review of the artwork'
+    }
+};
+
 function isAuthorizedSellerEmail(email) {
     return typeof email === 'string' &&
         email.trim().toLowerCase() === AUTHORIZED_SELLER_EMAIL;
@@ -13,6 +76,20 @@ function isAuthorizedSeller(account) {
 
 function toggleMenu() {
     document.querySelector('.nav').classList.toggle('open');
+}
+
+function applyLanguage(language) {
+    const dictionary = translations[language] || translations.ky;
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-i18n]').forEach(function (element) {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) element.textContent = dictionary[key];
+    });
+    const nameInput = document.getElementById('review-name');
+    const reviewInput = document.getElementById('review-text');
+    if (nameInput) nameInput.placeholder = dictionary.namePlaceholder;
+    if (reviewInput) reviewInput.placeholder = dictionary.reviewPlaceholder;
+    localStorage.setItem('artlineLanguage', language);
 }
 
 function openModal(id) {
@@ -99,6 +176,7 @@ function loadDeliveryInfo() {
 
 let selectedArtwork = '';
 let selectedPrice = 0;
+let selectedReviewArtwork = '';
 
 function openGeneralOrder() {
     prepareOrder('Сүрөт же жеке заказ', 0);
@@ -204,6 +282,30 @@ document.querySelectorAll('[data-negotiate-title]').forEach(function (button) {
     });
 });
 
+function readReviews(title) {
+    try {
+        const reviews = JSON.parse(localStorage.getItem('artlineReviews')) || {};
+        return reviews[title] || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function renderReviews(title) {
+    const container = document.getElementById('art-modal-reviews');
+    if (!container) return;
+    container.replaceChildren();
+    readReviews(title).forEach(function (review) {
+        const item = document.createElement('article');
+        item.className = 'review-item';
+        item.innerHTML =
+            '<strong>' + escapeHtml(review.name) + '</strong>' +
+            '<span>' + '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating) + '</span>' +
+            '<p>' + escapeHtml(review.text) + '</p>';
+        container.appendChild(item);
+    });
+}
+
 document.querySelectorAll('[data-view-title]').forEach(function (button) {
     button.addEventListener('click', function () {
         const title = button.dataset.viewTitle;
@@ -212,6 +314,7 @@ document.querySelectorAll('[data-view-title]').forEach(function (button) {
         const price = Number(button.dataset.viewPrice);
         const description = button.dataset.viewDescription;
         const preview = button.querySelector('svg');
+        selectedReviewArtwork = title;
 
         document.getElementById('art-modal-title').textContent = title;
         document.getElementById('art-modal-author').textContent = author;
@@ -222,6 +325,7 @@ document.querySelectorAll('[data-view-title]').forEach(function (button) {
         document.getElementById('art-modal-preview').replaceChildren(
             preview.cloneNode(true)
         );
+        renderReviews(title);
 
         const buyButton = document.getElementById('art-modal-buy');
         buyButton.onclick = function () {
@@ -627,3 +731,43 @@ renderAccount();
 renderSellerArts();
 loadDeliveryInfo();
 renderOrders();
+
+const languageSelect = document.getElementById('language-select');
+if (languageSelect) {
+    const savedLanguage = localStorage.getItem('artlineLanguage') || 'ky';
+    languageSelect.value = savedLanguage;
+    applyLanguage(savedLanguage);
+    languageSelect.addEventListener('change', function () {
+        applyLanguage(languageSelect.value);
+    });
+}
+
+const reviewSubmit = document.getElementById('review-submit');
+if (reviewSubmit) {
+    reviewSubmit.addEventListener('click', function () {
+        if (!selectedReviewArtwork) return;
+        const name = document.getElementById('review-name').value.trim();
+        const rating = Number(document.getElementById('review-rating').value);
+        const text = document.getElementById('review-text').value.trim();
+        if (!name || !text) {
+            alert(document.documentElement.lang === 'ru'
+                ? 'Введите имя и комментарий.'
+                : document.documentElement.lang === 'en'
+                    ? 'Enter your name and comment.'
+                    : 'Аты-жөнүңүздү жана сын-пикириңизди жазыңыз.');
+            return;
+        }
+        let reviews = {};
+        try {
+            reviews = JSON.parse(localStorage.getItem('artlineReviews')) || {};
+        } catch (error) {
+            reviews = {};
+        }
+        reviews[selectedReviewArtwork] = reviews[selectedReviewArtwork] || [];
+        reviews[selectedReviewArtwork].unshift({ name, rating, text });
+        localStorage.setItem('artlineReviews', JSON.stringify(reviews));
+        document.getElementById('review-name').value = '';
+        document.getElementById('review-text').value = '';
+        renderReviews(selectedReviewArtwork);
+    });
+}

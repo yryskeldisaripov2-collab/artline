@@ -698,6 +698,60 @@ footer a {
     text-align: center;
 }
 
+.language-select {
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #dad9d3;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.reviews-section {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.reviews-section h3 {
+    font-family: var(--serif);
+}
+
+.reviews-section textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid #d7d6d0;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.reviews-list {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.review-item {
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fafaf7;
+}
+
+.review-item strong,
+.review-item span {
+    display: block;
+}
+
+.review-item span {
+    color: #b48a20;
+    letter-spacing: 0.08em;
+}
+
 .card-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171a22">
     <title>ArtLine — Автордук эмгектер</title>
-    <link rel="stylesheet" href="index.css?v=10">
+    <link rel="stylesheet" href="index.css?v=11">
 </head>
 <body>
     <header class="topbar">
         <a class="brand" href="#top">Art<span>Line</span></a>
         <nav class="nav" aria-label="Негизги навигация">
-            <a href="#contact">Контакты</a>
+            <select id="language-select" class="language-select" aria-label="Тил">
+                <option value="ky">KY</option>
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+            </select>
+            <a href="#contact" data-i18n="contacts">Контакты</a>
             <button id="seller-nav-button" class="outline-nav-button seller-nav-button" type="button" onclick="openSellerDashboard()" hidden>Кабинет владельца</button>
             <button id="login-nav-button" class="outline-nav-button account-nav-button" type="button" onclick="openModal('login-modal')" hidden>Кабинет</button>
         </nav>
@@ -21,17 +26,17 @@
     <main id="top">
         <section class="hero">
             <div class="hero-copy">
-                <p class="kicker">Автордук сүрөттөр</p>
-                <h1>Мейкиндиңизге жан кошуңуз</h1>
-                <p class="hero-text">Табиятты, сезимди жана кыргыз өңүн чагылдырган уникалдуу эмгектер.</p>
-                <a class="primary-button" href="#gallery">Коллекцияны көрүү</a>
+                <p class="kicker" data-i18n="heroKicker">Автордук сүрөттөр</p>
+                <h1 data-i18n="heroTitle">Мейкиндиңизге жан кошуңуз</h1>
+                <p class="hero-text" data-i18n="heroText">Табиятты, сезимди жана кыргыз өңүн чагылдырган уникалдуу эмгектер.</p>
+                <a class="primary-button" href="#gallery" data-i18n="viewCollection">Коллекцияны көрүү</a>
             </div>
         </section>
 
         <section id="gallery" class="section">
             <div class="section-heading">
-                <p class="kicker">Жаңы эмгектер</p>
-                <h2>Сатууга коюлган сүрөттөр</h2>
+                <p class="kicker" data-i18n="galleryKicker">Жаңы эмгектер</p>
+                <h2 data-i18n="galleryTitle">Сатууга коюлган сүрөттөр</h2>
             </div>
 
             <div class="gallery" id="art-gallery">
@@ -121,8 +126,8 @@
 
         <section id="price" class="section price-section">
             <div class="section-heading">
-                <p class="kicker">Жеке заказ</p>
-                <h2>Өлчөмүңүзгө жана стилиңизге ылайык эмгек</h2>
+                <p class="kicker" data-i18n="customKicker">Жеке заказ</p>
+                <h2 data-i18n="customTitle">Өлчөмүңүзгө жана стилиңизге ылайык эмгек</h2>
             </div>
             <div class="price-box">
                 <label for="width">Туурасы (см)</label>
@@ -172,8 +177,8 @@
         <section id="seller-dashboard" class="seller-dashboard" hidden>
             <div class="seller-dashboard-head">
                 <div>
-                    <p class="kicker">Сатыучу кабинети</p>
-                    <h2>Менин эмгектерим</h2>
+                    <p class="kicker" data-i18n="ownerBadge">Владелец кабинети</p>
+                    <h2 data-i18n="myArtworks">Менин эмгектерим</h2>
                 </div>
             </div>
             <div class="employee-art-form">
@@ -259,6 +264,23 @@
                 <div><span>Жылы</span><strong id="art-modal-year"></strong></div>
                 <div><span>Баасы</span><strong id="art-modal-price"></strong></div>
             </div>
+            <div class="reviews-section">
+                <h3 data-i18n="reviews">Отзывы</h3>
+                <div id="art-modal-reviews" class="reviews-list"></div>
+                <label for="review-name" data-i18n="reviewName">Аты-жөнүңүз</label>
+                <input id="review-name" type="text" maxlength="60" placeholder="Аты-жөнүңүз">
+                <label for="review-rating" data-i18n="rating">Баалоо</label>
+                <select id="review-rating">
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="1">★☆☆☆☆</option>
+                </select>
+                <label for="review-text" data-i18n="review">Сын-пикир</label>
+                <textarea id="review-text" rows="3" maxlength="300" placeholder="Эмгек жөнүндө пикириңиз"></textarea>
+                <button id="review-submit" class="outline-button" type="button" data-i18n="sendReview">Оставить отзыв</button>
+            </div>
             <button id="art-modal-buy" class="primary-button" type="button">Сатып алуу</button>
             <button id="art-modal-negotiate" class="outline-button art-modal-negotiate" type="button">Соодалашуу</button>
         </div>
@@ -290,6 +312,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>
