@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171a22">
     <title>ArtLine — Автордук эмгектер</title>
-    <link rel="stylesheet" href="index.css?v=18">
+    <link rel="stylesheet" href="index.css?v=19">
 </head>
 <body>
     <header class="topbar">
@@ -336,10 +336,10 @@
                 <p class="kicker">Акча которуу</p>
                 <p>Төмөнкү QR кодду мобилдик банкта ачып, сатып алуу суммасына акча которуңуз.</p>
                 <img id="payment-qr" class="payment-qr"
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=996557506107"
-                    alt="Банкка төлөө QR коду">
+                    src="images/payment-qr.png"
+                    alt="О!Деньги аркылуу төлөө үчүн QR код">
                 <strong class="payment-phone">Банк телефону: +996 557 506 107</strong>
-                <button class="outline-button" type="button" onclick="markPaymentSent()">Акча түштү деп текшерүү</button>
+                <button class="outline-button" type="button" onclick="markPaymentSent()">Төлөдүм — улантуу</button>
             </div>
             <div id="delivery-confirmation" hidden>
                 <label for="order-address">Жеткирүү дареги</label>
@@ -350,6 +350,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=19"></script>
+    <script src="script.js?v=20"></script>
 </body>
 </html>

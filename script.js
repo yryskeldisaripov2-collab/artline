@@ -159,7 +159,7 @@ function applyLanguage(language) {
             'label[for="order-address"]': 'Адрес доставки',
             '#payment-qr-section .kicker': 'Оплата',
             '#payment-qr-section p': 'Откройте QR-код в мобильном банке и переведите сумму покупки.',
-            '#payment-qr-section .outline-button': 'Акча түштү деп текшерүү',
+            '#payment-qr-section .outline-button': 'Я оплатил(а) — продолжить',
             '#delivery-confirmation .primary-button': 'Оформить заказ',
             'footer p': 'Авторские картины и индивидуальные заказы.'
         }
@@ -505,7 +505,9 @@ function markPaymentSent() {
 
     document.getElementById('order-status').style.color = '#39775f';
     document.getElementById('order-status').textContent =
-        'Акча которулуу текшерүүдө.';
+        document.documentElement.lang === 'ru'
+            ? 'Оплата автоматически не проверяется. Продавец проверит перевод.'
+            : 'Төлөм автоматтык текшерилбейт. Которууну сатуучу текшерет.';
     document.getElementById('payment-qr-section').hidden = true;
     document.getElementById('delivery-confirmation').hidden = false;
     document.getElementById('order-address').focus();

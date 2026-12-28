@@ -703,7 +703,7 @@ footer a {
 }
 
 .payment-qr {
-    width: 220px;
+    width: 360px;
     max-width: 100%;
     height: auto;
     display: block;
