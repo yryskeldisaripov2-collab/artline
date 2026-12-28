@@ -974,9 +974,7 @@ footer a {
 
     body {
         font-family: Inter, "Segoe UI", Arial, sans-serif;
-        background:
-            radial-gradient(circle at 85% 8%, rgba(184, 111, 82, 0.06), transparent 24rem),
-            var(--paper);
+        background: #f7f7f4;
     }
 
     .topbar {
