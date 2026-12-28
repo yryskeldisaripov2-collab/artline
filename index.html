@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#171a22">
     <title>ArtLine — Автордук эмгектер</title>
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
 </head>
 <body>
     <header class="topbar">
@@ -42,7 +42,7 @@
             </div>
 
             <div class="gallery" id="art-gallery">
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="alatoo">
                     <button class="art-image art-one" type="button" aria-label="Ала-Тоо таңы эмгегин ачуу"
                         data-view-title="Ала-Тоо таңы"
                         data-view-author="Айгүл Мамытова"
@@ -69,7 +69,7 @@
                     </div>
                 </article>
 
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="issyk-kol">
                     <button class="art-image art-two" type="button" aria-label="Ысык-Көл тынычтыгы эмгегин ачуу"
                         data-view-title="Ысык-Көл тынычтыгы"
                         data-view-author="Айгүл Мамытова"
@@ -96,7 +96,7 @@
                     </div>
                 </article>
 
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="city">
                     <button class="art-image art-three" type="button" aria-label="Күндүзгү шаар эмгегин ачуу"
                         data-view-title="Күндүзгү шаар"
                         data-view-author="Айгүл Мамытова"
@@ -124,7 +124,7 @@
                     </div>
                 </article>
 
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="cowboy">
                     <button class="art-image" type="button" aria-label="Көк шляпалуу эр адам эмгегин ачуу"
                         data-view-title="Көк шляпа"
                         data-view-author="Айгүл Мамытова"
@@ -142,7 +142,7 @@
                     </div>
                 </article>
 
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="portrait">
                     <button class="art-image" type="button" aria-label="Абстракттуу портрет эмгегин ачуу"
                         data-view-title="Абстракттуу портрет"
                         data-view-author="Айгүл Мамытова"
@@ -160,7 +160,7 @@
                     </div>
                 </article>
 
-                <article class="art-card">
+                <article class="art-card" data-gallery-art-id="children">
                     <button class="art-image" type="button" aria-label="Балдар эмгегин ачуу"
                         data-view-title="Балдар"
                         data-view-author="Айгүл Мамытова"
@@ -215,6 +215,7 @@
                     <p class="kicker" data-i18n="ownerBadge">Владелец кабинети</p>
                     <h2 data-i18n="myArtworks">Менин эмгектерим</h2>
                 </div>
+                <button id="restore-gallery-button" class="outline-button" type="button" onclick="restoreRemovedGalleryArts()">Бардык сүрөттөрдү калыбына келтирүү</button>
             </div>
             <div class="employee-art-form">
                 <div>
@@ -349,6 +350,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=14"></script>
+    <script src="script.js?v=15"></script>
 </body>
 </html>

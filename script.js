@@ -931,14 +931,72 @@ function escapeHtml(value) {
     return element.innerHTML;
 }
 
+function readRemovedGalleryArts() {
+    try {
+        return JSON.parse(localStorage.getItem('artlineRemovedGalleryArts')) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveRemovedGalleryArts(ids) {
+    localStorage.setItem('artlineRemovedGalleryArts', JSON.stringify(ids));
+}
+
+function removeGalleryArt(id) {
+    if (!window.confirm('Бул сүрөттү галереядан өчүрөсүзбү?')) return;
+    const ids = readRemovedGalleryArts();
+    if (!ids.includes(id)) ids.push(id);
+    saveRemovedGalleryArts(ids);
+    renderSellerArts();
+}
+
+function restoreRemovedGalleryArts() {
+    if (!window.confirm('Өчүрүлгөн бардык сүрөттөрдү калыбына келтиресизби?')) return;
+    saveRemovedGalleryArts([]);
+    renderSellerArts();
+}
+
 function renderSellerArts() {
     const gallery = document.getElementById('art-gallery');
     const sellerList = document.getElementById('seller-art-list');
     const language = localStorage.getItem('artlineLanguage') || 'ky';
+    const removedIds = readRemovedGalleryArts();
+
     document.querySelectorAll('[data-seller-art]').forEach(function (card) {
         card.remove();
     });
     if (sellerList) sellerList.replaceChildren();
+    document.querySelectorAll('[data-gallery-art-id]').forEach(function (card) {
+        card.hidden = removedIds.includes(card.dataset.galleryArtId);
+    });
+
+    if (sellerList) {
+        document.querySelectorAll('[data-gallery-art-id]').forEach(function (card) {
+            if (removedIds.includes(card.dataset.galleryArtId)) return;
+            const title = card.querySelector('h3')?.textContent || 'Сүрөт';
+            const image = card.querySelector('img');
+            const item = document.createElement('article');
+            item.className = 'seller-art-item';
+            item.innerHTML =
+                (image
+                    ? '<img src="' + escapeHtml(image.getAttribute('src') || '') + '" alt="' + escapeHtml(title) + '">'
+                    : '<div class="seller-default-preview"></div>') +
+                '<div class="seller-art-item-info">' +
+                    '<div><h3>' + escapeHtml(title) + '</h3>' +
+                    '<p>Владелец галереясы</p></div>' +
+                    '<button type="button" class="delete-art-button" data-remove-gallery-id="' +
+                    escapeHtml(card.dataset.galleryArtId) + '">Өчүрүү</button>' +
+                '</div>';
+            sellerList.appendChild(item);
+        });
+
+        sellerList.querySelectorAll('[data-remove-gallery-id]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                removeGalleryArt(button.dataset.removeGalleryId);
+            });
+        });
+    }
 
     readSellerArts().forEach(function (art, index) {
         const card = document.createElement('article');

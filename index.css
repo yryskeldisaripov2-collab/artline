@@ -603,6 +603,11 @@ body {
     object-fit: cover;
 }
 
+.seller-default-preview {
+    height: 180px;
+    background: linear-gradient(135deg, #efe9dd, #dfe7df);
+}
+
 .seller-art-item-info {
     display: flex;
     justify-content: space-between;
