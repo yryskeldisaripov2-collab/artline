@@ -311,7 +311,7 @@ function openGeneralOrder() {
 }
 
 const shopProducts = [
-    { id: 'pencil-set', name: 'Карандаш набору', description: 'Графиттик 12 карандаш', price: 2200, icon: '✏️' },
+    { id: 'pencil-set', name: 'Карандаш набору', description: 'Графиттик 12 карандаш', price: 2200, icon: '✏️', image: 'images/pencil-set.png' },
     { id: 'watercolor-set', name: 'Акварель боёк', description: '24 түстүү профессионал набор', price: 6500, icon: '🎨' },
     { id: 'brush-set', name: 'Щетка набору', description: 'Акварель жана акрил 10 щетка', price: 2800, icon: '🖌️' },
     { id: 'canvas', name: 'Холст', description: 'Каркас холст, 30 × 40 см', price: 950, icon: '🖼️' },
@@ -346,7 +346,11 @@ function renderShop() {
         const card = document.createElement('article');
         card.className = 'shop-card';
         card.innerHTML =
-            '<div class="shop-visual" aria-hidden="true">' + product.icon + '</div>' +
+            '<div class="shop-visual" aria-hidden="true">' +
+                (product.image
+                    ? '<img src="' + product.image + '" alt="' + escapeHtml(names[index]) + '" class="shop-product-image">'
+                    : product.icon) +
+            '</div>' +
             '<div class="shop-info">' +
                 '<h3>' + escapeHtml(names[index]) + '</h3>' +
                 '<p>' + escapeHtml(product.description) + '</p>' +
